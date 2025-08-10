@@ -1,0 +1,36 @@
+<idea-plugin>
+    <id>com.AnisimovStas.solhintonwrite</id>
+    <name>Solhint Support</name>
+    <version>1.0.0</version>
+    <vendor email="stanislav.anisimov.dev@gmail.com">AnisimovStas</vendor>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <fileDocumentManagerListener implementation="com.AnisimovStas.solhintonwrite.SaveAndLintListener" />
+        <annotator language="Solidity" implementationClass="com.AnisimovStas.solhintonwrite.SolhintAnnotator"/>
+        <applicationConfigurable instance="com.AnisimovStas.solhintonwrite.SolhintConfigurable" />
+    </extensions>
+
+    <idea-version since-build="243" />
+
+    <description>
+        Runs Solhint automatically on every save of your Solidity files, providing
+        real-time linting feedback both in the IDE and console. This plugin supports
+        modern JetBrains IDE versions, ensuring smooth integration and up-to-date
+        features.
+
+        This is an early version of the integration. I would greatly appreciate any
+        feedback on bugs or issues you encounter, as well as contributions to help
+        improve the plugin.
+
+        To get started, after installing the plugin, make sure to configure the paths
+        for solhint and node in Settings → Solhint Plugin Settings. This step is required
+        for the plugin to work correctly.
+
+        If you find this plugin helpful, please consider giving us a star on GitHub
+        as a token of appreciation!
+        https://github.com/AnisimovStas/solhint-jetbrains-ide-support
+    </description>
+
+</idea-plugin>
